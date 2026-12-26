@@ -1,0 +1,330 @@
+do run.do
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 17:45:49 on Dec 25,2026
+# vlog -reportprogress 300 -sv "+incdir+../TB" ../RTL/apb4_if.sv ../RTL/apb4_master.sv ../RTL/apb4_slave.sv ../TB/apb4_pkg.sv ../TB/apb4_assertions.sv ../TB/top.sv 
+# -- Compiling interface apb4_if
+# -- Compiling module apb4_master
+# -- Compiling module apb4_slave
+# -- Compiling package apb4_pkg
+# -- Compiling module apb4_assertions
+# -- Compiling module top
+# -- Importing package apb4_pkg
+# 
+# Top level modules:
+# 	top
+# End time: 17:45:49 on Dec 25,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -voptargs="+acc" work.top 
+# Start time: 17:45:49 on Dec 25,2026
+# Loading sv_std.std
+# Loading work.apb4_if
+# Loading work.apb4_pkg
+# Loading work.top
+# Loading work.apb4_master
+# Loading work.apb4_slave
+# Loading work.apb4_assertions
+# 
+# [30000] RESET applied: all registers must be 0
+# 
+################ TEST: 1 reset values ################
+# 
+# ---------------- TRANSFER 1  (time 65000) ----------------
+#   COMMAND GIVEN : READ  addr=0x00 wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x00 PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=0
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 2  (time 85000) ----------------
+#   COMMAND GIVEN : READ  addr=0x04 wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x04 PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=0
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 3  (time 125000) ----------------
+#   COMMAND GIVEN : READ  addr=0x08 wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x08 PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=0 wait_states=2
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=0
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=0 wait_states=2
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 4  (time 145000) ----------------
+#   COMMAND GIVEN : READ  addr=0x0c wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x0c PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=0
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# >>> 1 reset values : PASSED
+# 
+################ TEST: 2 write then read every register ################
+# 
+# ---------------- TRANSFER 5  (time 205000) ----------------
+#   COMMAND GIVEN : WRITE addr=0x00 wdata=0xa5a50000 strb=1111 prot=001
+#   MASTER OUTPUT : PWRITE=1 PADDR=0x00 PWDATA=0xa5a50000 PSTRB=1111 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=0
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   REGISTER      : reg[0] 0x00000000 -> 0xa5a50000
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 6  (time 225000) ----------------
+#   COMMAND GIVEN : READ  addr=0x00 wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x00 PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0xa5a50000 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0xa5a50000 rsp_err=0
+#   EXPECTED      : PRDATA=0xa5a50000 PSLVERR=0 wait_states=0
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 7  (time 245000) ----------------
+#   COMMAND GIVEN : WRITE addr=0x04 wdata=0xa5a50004 strb=1111 prot=001
+#   MASTER OUTPUT : PWRITE=1 PADDR=0x04 PWDATA=0xa5a50004 PSTRB=1111 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=0
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   REGISTER      : reg[1] 0x00000000 -> 0xa5a50004
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 8  (time 265000) ----------------
+#   COMMAND GIVEN : READ  addr=0x04 wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x04 PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0xa5a50004 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0xa5a50004 rsp_err=0
+#   EXPECTED      : PRDATA=0xa5a50004 PSLVERR=0 wait_states=0
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 9  (time 305000) ----------------
+#   COMMAND GIVEN : WRITE addr=0x08 wdata=0xa5a50008 strb=1111 prot=001
+#   MASTER OUTPUT : PWRITE=1 PADDR=0x08 PWDATA=0xa5a50008 PSTRB=1111 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=0 wait_states=2
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=0
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=0 wait_states=2
+#   REGISTER      : reg[2] 0x00000000 -> 0xa5a50008
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 10  (time 345000) ----------------
+#   COMMAND GIVEN : READ  addr=0x08 wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x08 PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0xa5a50008 PSLVERR=0 wait_states=2
+#   MASTER RESULT : rsp_rdata=0xa5a50008 rsp_err=0
+#   EXPECTED      : PRDATA=0xa5a50008 PSLVERR=0 wait_states=2
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 11  (time 365000) ----------------
+#   COMMAND GIVEN : WRITE addr=0x0c wdata=0xa5a5000c strb=1111 prot=001
+#   MASTER OUTPUT : PWRITE=1 PADDR=0x0c PWDATA=0xa5a5000c PSTRB=1111 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=0
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   REGISTER      : reg[3] 0x00000000 -> 0xa5a5000c
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 12  (time 385000) ----------------
+#   COMMAND GIVEN : READ  addr=0x0c wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x0c PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0xa5a5000c PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0xa5a5000c rsp_err=0
+#   EXPECTED      : PRDATA=0xa5a5000c PSLVERR=0 wait_states=0
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# >>> 2 write then read every register : PASSED
+# 
+################ TEST: 3 byte strobes (full, single, partial, none) ################
+# 
+# ---------------- TRANSFER 13  (time 445000) ----------------
+#   COMMAND GIVEN : WRITE addr=0x04 wdata=0xffffffff strb=1111 prot=001
+#   MASTER OUTPUT : PWRITE=1 PADDR=0x04 PWDATA=0xffffffff PSTRB=1111 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=0
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   REGISTER      : reg[1] 0xa5a50004 -> 0xffffffff
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 14  (time 465000) ----------------
+#   COMMAND GIVEN : READ  addr=0x04 wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x04 PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0xffffffff PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0xffffffff rsp_err=0
+#   EXPECTED      : PRDATA=0xffffffff PSLVERR=0 wait_states=0
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 15  (time 485000) ----------------
+#   COMMAND GIVEN : WRITE addr=0x04 wdata=0x11223344 strb=0001 prot=001
+#   MASTER OUTPUT : PWRITE=1 PADDR=0x04 PWDATA=0x11223344 PSTRB=0001 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=0
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   REGISTER      : reg[1] 0xffffffff -> 0xffffff44
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 16  (time 505000) ----------------
+#   COMMAND GIVEN : READ  addr=0x04 wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x04 PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0xffffff44 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0xffffff44 rsp_err=0
+#   EXPECTED      : PRDATA=0xffffff44 PSLVERR=0 wait_states=0
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 17  (time 525000) ----------------
+#   COMMAND GIVEN : WRITE addr=0x04 wdata=0x55667788 strb=1010 prot=001
+#   MASTER OUTPUT : PWRITE=1 PADDR=0x04 PWDATA=0x55667788 PSTRB=1010 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=0
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   REGISTER      : reg[1] 0xffffff44 -> 0x55ff7744
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 18  (time 545000) ----------------
+#   COMMAND GIVEN : READ  addr=0x04 wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x04 PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x55ff7744 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x55ff7744 rsp_err=0
+#   EXPECTED      : PRDATA=0x55ff7744 PSLVERR=0 wait_states=0
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 19  (time 565000) ----------------
+#   COMMAND GIVEN : WRITE addr=0x04 wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=1 PADDR=0x04 PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=0
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   REGISTER      : reg[1] 0x55ff7744 -> 0x55ff7744
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 20  (time 585000) ----------------
+#   COMMAND GIVEN : READ  addr=0x04 wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x04 PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x55ff7744 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x55ff7744 rsp_err=0
+#   EXPECTED      : PRDATA=0x55ff7744 PSLVERR=0 wait_states=0
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# >>> 3 byte strobes : PASSED
+# 
+################ TEST: 4 wait states (register 0x08) ################
+# 
+# ---------------- TRANSFER 21  (time 665000) ----------------
+#   COMMAND GIVEN : WRITE addr=0x08 wdata=0xcafef00d strb=1111 prot=001
+#   MASTER OUTPUT : PWRITE=1 PADDR=0x08 PWDATA=0xcafef00d PSTRB=1111 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=0 wait_states=2
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=0
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=0 wait_states=2
+#   REGISTER      : reg[2] 0xa5a50008 -> 0xcafef00d
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 22  (time 705000) ----------------
+#   COMMAND GIVEN : READ  addr=0x08 wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x08 PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0xcafef00d PSLVERR=0 wait_states=2
+#   MASTER RESULT : rsp_rdata=0xcafef00d rsp_err=0
+#   EXPECTED      : PRDATA=0xcafef00d PSLVERR=0 wait_states=2
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# >>> 4 wait states : PASSED
+# 
+################ TEST: 5 protection error (0x0C needs privileged write) ################
+# 
+# ---------------- TRANSFER 23  (time 765000) ----------------
+#   COMMAND GIVEN : WRITE addr=0x0c wdata=0x12345678 strb=1111 prot=000
+#   MASTER OUTPUT : PWRITE=1 PADDR=0x0c PWDATA=0x12345678 PSTRB=1111 PPROT=000
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=1 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=1
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=1 wait_states=0
+#   REGISTER      : reg[3] 0xa5a5000c -> 0xa5a5000c
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 24  (time 785000) ----------------
+#   COMMAND GIVEN : READ  addr=0x0c wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x0c PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0xa5a5000c PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0xa5a5000c rsp_err=0
+#   EXPECTED      : PRDATA=0xa5a5000c PSLVERR=0 wait_states=0
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# >>> 5 protection error : PASSED
+# 
+################ TEST: 6 invalid and unaligned address ################
+# 
+# ---------------- TRANSFER 25  (time 845000) ----------------
+#   COMMAND GIVEN : WRITE addr=0x10 wdata=0x11111111 strb=1111 prot=001
+#   MASTER OUTPUT : PWRITE=1 PADDR=0x10 PWDATA=0x11111111 PSTRB=1111 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=1 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=1
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=1 wait_states=0
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 26  (time 865000) ----------------
+#   COMMAND GIVEN : READ  addr=0x02 wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x02 PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=1 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=1
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=1 wait_states=0
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 27  (time 885000) ----------------
+#   COMMAND GIVEN : READ  addr=0xfc wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0xfc PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=1 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=1
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=1 wait_states=0
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# >>> 6 invalid address : PASSED
+# 
+################ TEST: 7 reset recovery ################
+# 
+# [940000] RESET applied: all registers must be 0
+# 
+# ---------------- TRANSFER 28  (time 975000) ----------------
+#   COMMAND GIVEN : READ  addr=0x00 wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x00 PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=0
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 29  (time 995000) ----------------
+#   COMMAND GIVEN : WRITE addr=0x00 wdata=0x600d600d strb=1111 prot=001
+#   MASTER OUTPUT : PWRITE=1 PADDR=0x00 PWDATA=0x600d600d PSTRB=1111 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x00000000 rsp_err=0
+#   EXPECTED      : PRDATA=0x00000000 PSLVERR=0 wait_states=0
+#   REGISTER      : reg[0] 0x00000000 -> 0x600d600d
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# ---------------- TRANSFER 30  (time 1015000) ----------------
+#   COMMAND GIVEN : READ  addr=0x00 wdata=0x00000000 strb=0000 prot=001
+#   MASTER OUTPUT : PWRITE=0 PADDR=0x00 PWDATA=0x00000000 PSTRB=0000 PPROT=001
+#   SLAVE OUTPUT  : PRDATA=0x600d600d PSLVERR=0 wait_states=0
+#   MASTER RESULT : rsp_rdata=0x600d600d rsp_err=0
+#   EXPECTED      : PRDATA=0x600d600d PSLVERR=0 wait_states=0
+#   CHECKS        : master_bus= OK slave= OK master_result= OK  ==> PASS
+# 
+# >>> 7 reset recovery : PASSED
+# 
+################ TEST: 8 random back-to-back (500 transfers, only failures printed) ################
+# 
+# >>> 8 random : PASSED
+# 
+# ================ FUNCTIONAL COVERAGE ================
+#   Address x Read/Write         10 / 10
+#   PSTRB values (writes)        16 / 16
+#   PPROT values                 8 / 8
+#   Response OK / ERROR          2 / 2
+#   No wait / With wait          2 / 2
+#   TOTAL                        100%
+# 
+# ================ SCOREBOARD SUMMARY ================
+#   Transfers checked : 530
+#   Passed            : 530
+#   Failed            : 0
+#   Assertion errors  : 0
+#   FINAL RESULT      : PASS
+# ** Note: $stop    : ../TB/top.sv(23)
+#    Time: 12755 ns  Iteration: 1  Instance: /top
+# Break in Module top at ../TB/top.sv line 23
