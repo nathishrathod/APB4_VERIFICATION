@@ -461,14 +461,22 @@ The planned waveform captures are:
 
 Screenshots will be captured from the actual ModelSim simulation and uploaded to:
 
-`DOCUMENTS/waveforms/`
+`DOCUMENTS`
 
 Example of how a screenshot will be embedded:
 
 ```markdown
 ### 1. Overall APB4 Operation
+[![APB4 Overview](DOCUMENTS/01_apb4_overview.png)](DOCUMENTS/01_apb4_overview.png)
 
-![APB4 Overview](DOCUMENTS/waveforms/01_apb4_overview.png)
+### 2. Wait-State Verification
+[![Wait State](DOCUMENTS/02_wait_state.png)](DOCUMENTS/02_wait_state.png)
+
+### 3. Byte-Strobe Verification
+[![Byte Strobe](DOCUMENTS/03_byte_strobe.png)](DOCUMENTS/03_byte_strobe.png)
+
+### 4. Error-Response Verification
+[![Error Response](DOCUMENTS/04_error_response.png)](DOCUMENTS/04_error_response.png)
 ```
 
 ## ⚠️ 14. Project Limitations
