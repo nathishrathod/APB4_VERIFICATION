@@ -467,16 +467,7 @@ Example of how a screenshot will be embedded:
 
 ```markdown
 ### 1. Overall APB4 Operation
-[![APB4 Overview](DOCUMENTS/01_apb4_overview.png)](DOCUMENTS/01_apb4_overview.png)
-
-### 2. Wait-State Verification
-[![Wait State](DOCUMENTS/02_wait_state.png)](DOCUMENTS/02_wait_state.png)
-
-### 3. Byte-Strobe Verification
-[![Byte Strobe](DOCUMENTS/03_byte_strobe.png)](DOCUMENTS/03_byte_strobe.png)
-
-### 4. Error-Response Verification
-[![Error Response](DOCUMENTS/04_error_response.png)](DOCUMENTS/04_error_response.png)
+https://github.com/nathishrathod/APB4_VERIFICATION/blob/main/DOCUMENTS/01_apb4_overview.png
 ```
 
 ## ⚠️ 14. Project Limitations
